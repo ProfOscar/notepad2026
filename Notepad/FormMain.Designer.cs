@@ -75,7 +75,7 @@
             this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
             this.informazionisuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStripBottom = new System.Windows.Forms.StatusStrip();
-            this.rtbMain = new System.Windows.Forms.RichTextBox();
+            this.rtbMain = new RichTextBoxEx();
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.menuStripTop.SuspendLayout();
@@ -519,7 +519,7 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
         private System.Windows.Forms.ToolStripMenuItem informazionisuToolStripMenuItem;
         private System.Windows.Forms.StatusStrip statusStripBottom;
-        private System.Windows.Forms.RichTextBox rtbMain;
+        private RichTextBoxEx rtbMain;
         private System.Windows.Forms.ToolStripMenuItem nuovafinestraToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem impostaPaginaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem eliminaToolStripMenuItem;
