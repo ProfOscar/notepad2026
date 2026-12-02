@@ -29,6 +29,8 @@ namespace Notepad
         public FormMain()
         {
             InitializeComponent();
+            pageSetupDialog.Document = printDocument;
+            printDialog.Document = printDocument;
             SetTitle();
         }
 
@@ -112,6 +114,18 @@ namespace Notepad
                 isCancelSave = true;
         }
 
+        private void impostaPaginaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            pageSetupDialog.ShowDialog();
+        }
+
+        private void stampaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            printDocument.DocumentName = fileName;
+            if (printDialog.ShowDialog() == DialogResult.OK)
+                printDocument.Print();
+        }
+
         private void esciToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Close();
@@ -124,6 +138,23 @@ namespace Notepad
         private void rtbMain_TextChanged(object sender, EventArgs e)
         {
             SetTitle();
+        }
+
+        private int indexFirstCharOnPage; // serve solo alle funzioni di stampa
+        private void printDocument_BeginPrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            indexFirstCharOnPage = 0;
+        }
+
+        private void printDocument_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            indexFirstCharOnPage = rtbMain.FormatRange(false, e, indexFirstCharOnPage, rtbMain.TextLength);
+            e.HasMorePages = indexFirstCharOnPage < rtbMain.TextLength;
+        }
+
+        private void printDocument_EndPrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            rtbMain.FormatRangeDone();
         }
 
         private void FormMain_FormClosing(object sender, FormClosingEventArgs e)
@@ -174,11 +205,10 @@ namespace Notepad
         {
             try
             {
-                string content = File.ReadAllText(file);
-                target.Text = content;
+                target.Text = File.ReadAllText(file);
+                lastSavedContent = target.Text;
                 filePath = file;
                 fileName = Path.GetFileName(file);
-                lastSavedContent = content;
                 SetTitle();
             }
             catch (Exception)

@@ -75,9 +75,12 @@
             this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
             this.informazionisuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStripBottom = new System.Windows.Forms.StatusStrip();
-            this.rtbMain = new RichTextBoxEx();
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
+            this.printDocument = new System.Drawing.Printing.PrintDocument();
+            this.pageSetupDialog = new System.Windows.Forms.PageSetupDialog();
+            this.printDialog = new System.Windows.Forms.PrintDialog();
+            this.rtbMain = new Notepad.RichTextBoxEx();
             this.menuStripTop.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -174,6 +177,7 @@
             this.impostaPaginaToolStripMenuItem.Name = "impostaPaginaToolStripMenuItem";
             this.impostaPaginaToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.impostaPaginaToolStripMenuItem.Text = "&Imposta pagina...";
+            this.impostaPaginaToolStripMenuItem.Click += new System.EventHandler(this.impostaPaginaToolStripMenuItem_Click);
             // 
             // stampaToolStripMenuItem
             // 
@@ -183,6 +187,7 @@
             this.stampaToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.P)));
             this.stampaToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.stampaToolStripMenuItem.Text = "Stam&pa...";
+            this.stampaToolStripMenuItem.Click += new System.EventHandler(this.stampaToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
@@ -450,16 +455,6 @@
             this.statusStripBottom.TabIndex = 1;
             this.statusStripBottom.Text = "statusStrip1";
             // 
-            // rtbMain
-            // 
-            this.rtbMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.rtbMain.Location = new System.Drawing.Point(0, 24);
-            this.rtbMain.Name = "rtbMain";
-            this.rtbMain.Size = new System.Drawing.Size(800, 404);
-            this.rtbMain.TabIndex = 2;
-            this.rtbMain.Text = "";
-            this.rtbMain.TextChanged += new System.EventHandler(this.rtbMain_TextChanged);
-            // 
             // saveFileDialog
             // 
             this.saveFileDialog.DefaultExt = "*.txt";
@@ -471,6 +466,31 @@
             this.openFileDialog.DefaultExt = "*.txt";
             this.openFileDialog.Filter = "Documenti di testo|*.txt|Tutti i file|*.*";
             this.openFileDialog.Title = "Apri";
+            // 
+            // printDocument
+            // 
+            this.printDocument.DocumentName = "";
+            this.printDocument.BeginPrint += new System.Drawing.Printing.PrintEventHandler(this.printDocument_BeginPrint);
+            this.printDocument.EndPrint += new System.Drawing.Printing.PrintEventHandler(this.printDocument_EndPrint);
+            this.printDocument.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.printDocument_PrintPage);
+            // 
+            // pageSetupDialog
+            // 
+            this.pageSetupDialog.EnableMetric = true;
+            // 
+            // printDialog
+            // 
+            this.printDialog.UseEXDialog = true;
+            // 
+            // rtbMain
+            // 
+            this.rtbMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.rtbMain.Location = new System.Drawing.Point(0, 24);
+            this.rtbMain.Name = "rtbMain";
+            this.rtbMain.Size = new System.Drawing.Size(800, 404);
+            this.rtbMain.TabIndex = 2;
+            this.rtbMain.Text = "";
+            this.rtbMain.TextChanged += new System.EventHandler(this.rtbMain_TextChanged);
             // 
             // FormMain
             // 
@@ -543,6 +563,9 @@
         private System.Windows.Forms.ToolStripMenuItem inviaFeedbackToolStripMenuItem;
         private System.Windows.Forms.SaveFileDialog saveFileDialog;
         private System.Windows.Forms.OpenFileDialog openFileDialog;
+        private System.Drawing.Printing.PrintDocument printDocument;
+        private System.Windows.Forms.PageSetupDialog pageSetupDialog;
+        private System.Windows.Forms.PrintDialog printDialog;
     }
 }
 
