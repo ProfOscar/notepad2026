@@ -50,13 +50,13 @@ namespace Notepad
                 {
                     case DialogResult.Yes:
                         salvaToolStripMenuItem_Click(sender, e);
-                        if (!isCancelSave) CreateNew();
+                        if (isCancelSave) return;
                         break;
-                    case DialogResult.No:
-                        CreateNew();
-                        break;
+                    case DialogResult.Cancel:
+                        return;
                 }
             }
+            CreateNew();
         }
 
         private void nuovafinestraToolStripMenuItem_Click(object sender, EventArgs e)
@@ -66,7 +66,32 @@ namespace Notepad
 
         private void apriToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            if (rtbMain.Text != lastSavedContent)
+            {
+                // c'è qualcosa da salvare
+                DialogResult rispostaMessageBox = MessageBox.Show(
+                        $"Salvare le modifiche a {fileName}?",
+                        PROGRAM_NAME_SHORT,
+                        MessageBoxButtons.YesNoCancel
+                    );
+                switch (rispostaMessageBox)
+                {
+                    case DialogResult.Yes:
+                        // salva e poi apri
+                        salvaToolStripMenuItem_Click(sender, e);
+                        if (isCancelSave) return;
+                        break;
+                    case DialogResult.Cancel:
+                        return;
+                }
+            }
+            // arrivo qui se non c'è niente da salvare
+            // o se ha risposto che non vuole salvare
+            // o se ha risposto che vuole salvare e poi ha annullato
+            openFileDialog.FileName = "";
+            DialogResult rispostaDialog = openFileDialog.ShowDialog();
+            if (rispostaDialog == DialogResult.OK)
+                OpenFile(openFileDialog.FileName, rtbMain);
         }
 
         private void salvaToolStripMenuItem_Click(object sender, EventArgs e)
@@ -143,6 +168,24 @@ namespace Notepad
             rtbMain.Text = "";
             lastSavedContent = "";
             SetTitle();
+        }
+
+        private void OpenFile(string file, RichTextBox target)
+        {
+            try
+            {
+                string content = File.ReadAllText(file);
+                target.Text = content;
+                filePath = file;
+                fileName = Path.GetFileName(file);
+                lastSavedContent = content;
+                SetTitle();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Apertura non riuscita.",
+                    "Apri file", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void SaveFile(string file, string content)
