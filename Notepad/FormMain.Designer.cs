@@ -80,6 +80,7 @@
             this.pageSetupDialog = new System.Windows.Forms.PageSetupDialog();
             this.printDialog = new System.Windows.Forms.PrintDialog();
             this.rtbMain = new Notepad.RichTextBoxEx();
+            this.fontDialog = new System.Windows.Forms.FontDialog();
             this.menuStripTop.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -363,6 +364,7 @@
             this.formatoCarattereToolStripMenuItem.Name = "formatoCarattereToolStripMenuItem";
             this.formatoCarattereToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.formatoCarattereToolStripMenuItem.Text = "&Formato carattere...";
+            this.formatoCarattereToolStripMenuItem.Click += new System.EventHandler(this.formatoCarattereToolStripMenuItem_Click);
             // 
             // visualizzaToolStripMenuItem
             // 
@@ -380,7 +382,7 @@
             this.zoomindietroToolStripMenuItem,
             this.ripristinaZoomPredefinitoToolStripMenuItem});
             this.zoomToolStripMenuItem.Name = "zoomToolStripMenuItem";
-            this.zoomToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.zoomToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
             this.zoomToolStripMenuItem.Text = "&Zoom";
             // 
             // zoomavantiToolStripMenuItem
@@ -412,7 +414,7 @@
             this.barraDiStatoToolStripMenuItem.Checked = true;
             this.barraDiStatoToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.barraDiStatoToolStripMenuItem.Name = "barraDiStatoToolStripMenuItem";
-            this.barraDiStatoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.barraDiStatoToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
             this.barraDiStatoToolStripMenuItem.Text = "&Barra di stato";
             this.barraDiStatoToolStripMenuItem.Click += new System.EventHandler(this.barraDiStatoToolStripMenuItem_Click);
             // 
@@ -573,6 +575,7 @@
         private System.Drawing.Printing.PrintDocument printDocument;
         private System.Windows.Forms.PageSetupDialog pageSetupDialog;
         private System.Windows.Forms.PrintDialog printDialog;
+        private System.Windows.Forms.FontDialog fontDialog;
     }
 }
 

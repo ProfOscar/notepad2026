@@ -180,6 +180,13 @@ namespace Notepad
             rtbMain.WordWrap = aCapoAutomaticoToolStripMenuItem.Checked;
         }
 
+        private void formatoCarattereToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            fontDialog.Font = rtbMain.Font;
+            if (fontDialog.ShowDialog() == DialogResult.OK) 
+                rtbMain.Font = fontDialog.Font;
+        }
+
         private void zoomavantiToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (rtbMain.ZoomFactor < 5)
