@@ -379,7 +379,7 @@
             this.zoomindietroToolStripMenuItem,
             this.ripristinaZoomPredefinitoToolStripMenuItem});
             this.zoomToolStripMenuItem.Name = "zoomToolStripMenuItem";
-            this.zoomToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
+            this.zoomToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.zoomToolStripMenuItem.Text = "&Zoom";
             // 
             // zoomavantiToolStripMenuItem
@@ -388,6 +388,7 @@
             this.zoomavantiToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Oemplus)));
             this.zoomavantiToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.zoomavantiToolStripMenuItem.Text = "Zoom &avanti";
+            this.zoomavantiToolStripMenuItem.Click += new System.EventHandler(this.zoomavantiToolStripMenuItem_Click);
             // 
             // zoomindietroToolStripMenuItem
             // 
@@ -395,6 +396,7 @@
             this.zoomindietroToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.OemMinus)));
             this.zoomindietroToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.zoomindietroToolStripMenuItem.Text = "Zoom &indietro";
+            this.zoomindietroToolStripMenuItem.Click += new System.EventHandler(this.zoomindietroToolStripMenuItem_Click);
             // 
             // ripristinaZoomPredefinitoToolStripMenuItem
             // 
@@ -402,13 +404,14 @@
             this.ripristinaZoomPredefinitoToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.D0)));
             this.ripristinaZoomPredefinitoToolStripMenuItem.Size = new System.Drawing.Size(265, 22);
             this.ripristinaZoomPredefinitoToolStripMenuItem.Text = "&Ripristina zoom predefinito";
+            this.ripristinaZoomPredefinitoToolStripMenuItem.Click += new System.EventHandler(this.ripristinaZoomPredefinitoToolStripMenuItem_Click);
             // 
             // barraDiStatoToolStripMenuItem
             // 
             this.barraDiStatoToolStripMenuItem.Checked = true;
             this.barraDiStatoToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.barraDiStatoToolStripMenuItem.Name = "barraDiStatoToolStripMenuItem";
-            this.barraDiStatoToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
+            this.barraDiStatoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.barraDiStatoToolStripMenuItem.Text = "&Barra di stato";
             // 
             // ToolStripMenuItem
