@@ -29,6 +29,7 @@ namespace Notepad
         public FormMain()
         {
             InitializeComponent();
+            barraDiStatoToolStripMenuItem.CheckOnClick = true;
             pageSetupDialog.Document = printDocument;
             printDialog.Document = printDocument;
             CreateNew();
@@ -187,6 +188,11 @@ namespace Notepad
         private void ripristinaZoomPredefinitoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbMain.ZoomFactor = 1;
+        }
+
+        private void barraDiStatoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            statusStripBottom.Visible = barraDiStatoToolStripMenuItem.Checked;
         }
 
         private void guidaToolStripMenuItem_Click(object sender, EventArgs e)

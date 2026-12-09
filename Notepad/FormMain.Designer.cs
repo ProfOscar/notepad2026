@@ -413,6 +413,7 @@
             this.barraDiStatoToolStripMenuItem.Name = "barraDiStatoToolStripMenuItem";
             this.barraDiStatoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.barraDiStatoToolStripMenuItem.Text = "&Barra di stato";
+            this.barraDiStatoToolStripMenuItem.Click += new System.EventHandler(this.barraDiStatoToolStripMenuItem_Click);
             // 
             // ToolStripMenuItem
             // 
