@@ -427,12 +427,14 @@
             this.sommarioToolStripMenuItem.Name = "sommarioToolStripMenuItem";
             this.sommarioToolStripMenuItem.Size = new System.Drawing.Size(222, 22);
             this.sommarioToolStripMenuItem.Text = "&Guida";
+            this.sommarioToolStripMenuItem.Click += new System.EventHandler(this.guidaToolStripMenuItem_Click);
             // 
             // inviaFeedbackToolStripMenuItem
             // 
             this.inviaFeedbackToolStripMenuItem.Name = "inviaFeedbackToolStripMenuItem";
             this.inviaFeedbackToolStripMenuItem.Size = new System.Drawing.Size(222, 22);
             this.inviaFeedbackToolStripMenuItem.Text = "&Invia feedback";
+            this.inviaFeedbackToolStripMenuItem.Click += new System.EventHandler(this.inviaFeedbackToolStripMenuItem_Click);
             // 
             // toolStripSeparator5
             // 
@@ -444,6 +446,7 @@
             this.informazionisuToolStripMenuItem.Name = "informazionisuToolStripMenuItem";
             this.informazionisuToolStripMenuItem.Size = new System.Drawing.Size(222, 22);
             this.informazionisuToolStripMenuItem.Text = "Informazioni &su Blocco note";
+            this.informazionisuToolStripMenuItem.Click += new System.EventHandler(this.informazionisuToolStripMenuItem_Click);
             // 
             // statusStripBottom
             // 
