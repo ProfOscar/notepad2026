@@ -44,7 +44,6 @@
             this.esciToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.modificaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.annullaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ripristinaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.tagliaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.copiaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -205,7 +204,6 @@
             // 
             this.modificaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.annullaToolStripMenuItem,
-            this.ripristinaToolStripMenuItem,
             this.toolStripSeparator3,
             this.tagliaToolStripMenuItem,
             this.copiaToolStripMenuItem,
@@ -231,13 +229,7 @@
             this.annullaToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z)));
             this.annullaToolStripMenuItem.Size = new System.Drawing.Size(235, 22);
             this.annullaToolStripMenuItem.Text = "&Annulla";
-            // 
-            // ripristinaToolStripMenuItem
-            // 
-            this.ripristinaToolStripMenuItem.Name = "ripristinaToolStripMenuItem";
-            this.ripristinaToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
-            this.ripristinaToolStripMenuItem.Size = new System.Drawing.Size(235, 22);
-            this.ripristinaToolStripMenuItem.Text = "&Ripristina";
+            this.annullaToolStripMenuItem.Click += new System.EventHandler(this.annullaToolStripMenuItem_Click);
             // 
             // toolStripSeparator3
             // 
@@ -533,7 +525,6 @@
         private System.Windows.Forms.ToolStripMenuItem esciToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem modificaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem annullaToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem ripristinaToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.ToolStripMenuItem tagliaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem copiaToolStripMenuItem;

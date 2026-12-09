@@ -31,7 +31,7 @@ namespace Notepad
             InitializeComponent();
             pageSetupDialog.Document = printDocument;
             printDialog.Document = printDocument;
-            SetTitle();
+            CreateNew();
             EnableDisableButtons();
         }
 
@@ -132,6 +132,14 @@ namespace Notepad
             Close();
         }
 
+        private void annullaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (rtbMain.CanRedo)
+                rtbMain.Redo();
+            else
+                rtbMain.Undo();
+        }
+
         private void tagliaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbMain.Cut();
@@ -166,6 +174,7 @@ namespace Notepad
         private void rtbMain_TextChanged(object sender, EventArgs e)
         {
             SetTitle();
+            annullaToolStripMenuItem.Enabled = true;
         }
 
         private void rtbMain_SelectionChanged(object sender, EventArgs e)
@@ -240,6 +249,7 @@ namespace Notepad
             rtbMain.Text = "";
             lastSavedContent = "";
             SetTitle();
+            annullaToolStripMenuItem.Enabled = false;
         }
 
         private void OpenFile(string file, RichTextBox target)
