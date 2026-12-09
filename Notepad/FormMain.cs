@@ -174,12 +174,12 @@ namespace Notepad
 
         private void guidaToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Process.Start("https://go.microsoft.com/fwlink/?LinkId=834783");
         }
 
         private void inviaFeedbackToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Process.Start("https://github.com/ProfOscar/notepad2026/issues");
         }
 
         private void informazionisuToolStripMenuItem_Click(object sender, EventArgs e)
