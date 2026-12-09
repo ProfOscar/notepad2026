@@ -354,13 +354,14 @@
             // aCapoAutomaticoToolStripMenuItem
             // 
             this.aCapoAutomaticoToolStripMenuItem.Name = "aCapoAutomaticoToolStripMenuItem";
-            this.aCapoAutomaticoToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.aCapoAutomaticoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aCapoAutomaticoToolStripMenuItem.Text = "&A capo automatico";
+            this.aCapoAutomaticoToolStripMenuItem.Click += new System.EventHandler(this.aCapoAutomaticoToolStripMenuItem_Click);
             // 
             // formatoCarattereToolStripMenuItem
             // 
             this.formatoCarattereToolStripMenuItem.Name = "formatoCarattereToolStripMenuItem";
-            this.formatoCarattereToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
+            this.formatoCarattereToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.formatoCarattereToolStripMenuItem.Text = "&Formato carattere...";
             // 
             // visualizzaToolStripMenuItem

@@ -29,9 +29,11 @@ namespace Notepad
         public FormMain()
         {
             InitializeComponent();
+            aCapoAutomaticoToolStripMenuItem.CheckOnClick = true;
             barraDiStatoToolStripMenuItem.CheckOnClick = true;
             pageSetupDialog.Document = printDocument;
             printDialog.Document = printDocument;
+            rtbMain.WordWrap = false;
             CreateNew();
             EnableDisableButtons();
         }
@@ -171,6 +173,11 @@ namespace Notepad
         private void oraDataToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbMain.SelectedText = DateTime.Now.ToString("HH:mm dd/MM/yyyy");
+        }
+
+        private void aCapoAutomaticoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.WordWrap = aCapoAutomaticoToolStripMenuItem.Checked;
         }
 
         private void zoomavantiToolStripMenuItem_Click(object sender, EventArgs e)
