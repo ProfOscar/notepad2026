@@ -162,6 +162,16 @@ namespace Notepad
             rtbMain.SelectedText = "";
         }
 
+        private void selezionatuttoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.SelectAll();
+        }
+
+        private void oraDataToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.SelectedText = DateTime.Now.ToString("HH:mm dd/MM/yyyy");
+        }
+
         #endregion
 
         #region gestori_evento
