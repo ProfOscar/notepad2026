@@ -135,16 +135,18 @@ namespace Notepad
         private void tagliaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbMain.Cut();
+            incollaToolStripMenuItem.Enabled = true;
         }
 
         private void copiaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbMain.Copy();
+            incollaToolStripMenuItem.Enabled = true;
         }
 
         private void incollaToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            rtbMain.Paste();
         }
 
         private void eliminaToolStripMenuItem_Click(object sender, EventArgs e)
@@ -155,6 +157,11 @@ namespace Notepad
         #endregion
 
         #region gestori_evento
+
+        private void FormMain_Activated(object sender, EventArgs e)
+        {
+            incollaToolStripMenuItem.Enabled = Clipboard.ContainsText();
+        }
 
         private void rtbMain_TextChanged(object sender, EventArgs e)
         {
