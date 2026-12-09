@@ -32,6 +32,7 @@ namespace Notepad
             pageSetupDialog.Document = printDocument;
             printDialog.Document = printDocument;
             SetTitle();
+            EnableDisableButtons();
         }
 
         #endregion
@@ -131,6 +132,26 @@ namespace Notepad
             Close();
         }
 
+        private void tagliaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.Cut();
+        }
+
+        private void copiaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.Copy();
+        }
+
+        private void incollaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void eliminaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            rtbMain.SelectedText = "";
+        }
+
         #endregion
 
         #region gestori_evento
@@ -138,6 +159,11 @@ namespace Notepad
         private void rtbMain_TextChanged(object sender, EventArgs e)
         {
             SetTitle();
+        }
+
+        private void rtbMain_SelectionChanged(object sender, EventArgs e)
+        {
+            EnableDisableButtons();
         }
 
         private int indexFirstCharOnPage; // serve solo alle funzioni di stampa
@@ -190,6 +216,14 @@ namespace Notepad
         {
             string prepend = rtbMain.Text != lastSavedContent ? "*" : "";
             Text = $"{prepend}{fileName} - {PROGRAM_NAME_FULL}";
+        }
+
+        private void EnableDisableButtons()
+        {
+            tagliaToolStripMenuItem.Enabled =
+                copiaToolStripMenuItem.Enabled =
+                eliminaToolStripMenuItem.Enabled =
+                rtbMain.SelectionLength > 0;
         }
 
         private void CreateNew()
